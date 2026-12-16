@@ -389,7 +389,7 @@ function inicio(){
  var pend=[];for(var m=0;m<MODS.length&&pend.length<3;m++)for(var l=0;l<MODS[m].l.length&&pend.length<3;l++)if(!S.done[key(m,l)])pend.push({m:m,l:l});
  var pl=pend.length?pend.map(function(p,i){return '<div class="item"><div><b>'+MODS[p.m].l[p.l]+'</b><br><small>'+MODS[p.m].t+' · 12 min</small></div><button class="lb" data-open="'+p.m+'-'+p.l+'">Estudar</button></div>'}).join(''):'<p class="muted">Curso concluído. Faz um simulado para treinar.</p>';
  return kpis()+noticeBox()+'<div class="cols"><section class="box"><div class="ph"><button class="nav" aria-label="Mês anterior">‹</button><h3>Resumo · Dezembro de 2026</h3><button class="nav" aria-label="Mês seguinte">›</button></div><div class="sub"><div class="sc"><small>Aulas vistas</small><b>'+nDone()+'</b></div><div class="sc"><small>Por ver</small><b>'+(tot-nDone())+'</b></div><div class="sc"><small>Testes</small><b>'+S.res.length+'</b></div></div><div class="links"><a data-go="aulas">'+tot+' aulas</a> · <a data-go="testes">'+Q.length+' perguntas</a> · <a data-go="progresso">histórico</a></div><p class="muted" style="margin:12px 0 4px">Temas (aulas vistas)</p>'+mods+'</section>'+
- '<section class="box"><div class="ph"><button class="nav" aria-label="Anterior">‹</button><h3>Preparação para o exame</h3><button class="nav" aria-label="Seguinte">›</button></div><div class="sub"><div class="sc"><small>Progresso</small><b>'+pct()+'%</b></div><div class="sc"><small>Melhor teste</small><b>'+best()+'%</b></div><div class="sc"><small>Meta</small><b>80%</b></div></div>'+bar(pct())+'<p class="muted" style="margin:6px 0">Últimos testes</p>'+ult+'</section></div>'+
+ '<section class="box"><div class="ph"><button class="nav" aria-label="Anterior">‹</button><h3>Preparação para o exame</h3><button class="nav" aria-label="Seguinte">›</button></div><div class="sub"><div class="sc"><small>Progresso</small><b>'+pct()+'%</b></div><div class="sc"><small>Melhor teste</small><b>'+best()+'%</b></div><div class="sc"><small>Meta</small><b>25/30</b></div></div>'+bar(pct())+'<p class="muted" style="margin:6px 0">Últimos testes</p>'+ult+'</section></div>'+
  '<section class="box" style="margin-bottom:14px"><h2 class="t">Começar agora</h2><div class="cr"><button class="gb" data-go="aulas">+ Próxima aula</button><button class="gb" data-go="testes">+ Avaliações</button><button class="gb" data-go="testes">+ Simulado de Treino</button><button class="gb" data-go="progresso">+ Ver progresso</button></div></section>'+
  '<section class="box"><h2 class="t">Por estudar ›</h2>'+pl+'</section>'
 }
@@ -665,10 +665,10 @@ var Q=[{"m": 0, "q": "Em Moçambique, o trânsito faz-se por que lado?", "o": ["
 sigLs=function(){return MODS[3].l.filter(function(n){return BODY[n]&&BODY[n].indexOf('class="sg"')>-1})};
 txtLs=function(){var r=[];MODS.forEach(function(m){m.l.forEach(function(n){if(BODY[n]&&BODY[n].indexOf('class="sg"')<0)r.push(n)})});return r};
 var PASS=80;
-function minP(k){return k==='ex'?83:PASS} // 25 de 30 = 83%
-function minTxt(k){return k==='ex'?'25 respostas certas em 30':PASS+'%'}
+function minP(k){return 83} // 25 de 30 = 83%
+function minTxt(k){return '25 respostas certas em 30, ou 83,3%'}
 function aviso(k){return k==='ex'?'<p class="muted"><b>Simulado de Treino: formato ainda não confirmado oficialmente pelo INATRO.</b></p>':''}
-var TD=[{k:'t0',m:0,mn:20},{k:'t1',m:1,mn:20},{k:'t2',m:2,mn:20},{k:'t3',m:3,mn:20},{k:'s1',mn:30},{k:'s2',mn:30},{k:'ex',mn:30}];
+var TD=[{k:'t0',m:0,mn:30},{k:'t1',m:1,mn:30},{k:'t2',m:2,mn:30},{k:'t3',m:3,mn:30},{k:'s1',mn:30},{k:'s2',mn:30},{k:'ex',mn:30}];
 function tdef(k){return TD.filter(function(x){return x.k===k})[0]}
 label=function(k){var d=tdef(k);if(!d)return k||'Teste';if(d.m!=null)return 'Avaliação '+(d.m+1)+' · '+MODS[d.m].t;return k==='ex'?'Simulado de Treino':'Simulado final '+k.slice(1)};
 function qsFor(k){var d=tdef(k),r=[];
@@ -694,7 +694,7 @@ function runView(){var q=S.qs[S.qi],n=S.qs.length,an=S.ans.filter(function(x){re
 var o=q.o.map(function(t,i){return '<button class="opt'+(S.ans[S.qi]===i?' sel':'')+'" data-o2="'+i+'">'+esc(t)+'</button>'}).join('');
 var nv=S.qs.map(function(_,i){return '<button class="qn'+(i===S.qi?' cur':'')+(S.ans[i]!=null?' dn':'')+'" data-qn="'+i+'" aria-label="Pergunta '+(i+1)+'">'+(i+1)+'</button>'}).join('');
 var last=S.qi===n-1;
-return '<section class="box"><div class="ph"><h2 class="t" style="margin:0;text-align:left;flex:1">'+esc(label(S.k))+'</h2><div class="tmr" id="tmr">⏱</div></div><div class="bar" aria-hidden="true"><div id="tbar" style="width:0%"></div></div>'+
+return '<section class="box"><div class="ph"><h2 class="t" style="margin:0;text-align:left;flex:1">'+esc(label(S.k))+'</h2><button type="button" class="lb" data-quit="1" style="margin-right:8px">Sair do teste</button><div class="tmr" id="tmr">⏱</div></div><div class="bar" aria-hidden="true"><div id="tbar" style="width:0%"></div></div>'+
 '<p class="muted" style="margin:10px 0 4px">Pergunta '+(S.qi+1)+' de '+n+' · respondidas '+an+'</p>'+qimg(q)+'<p style="font-size:1rem;font-weight:600">'+esc(q.q)+'</p>'+o+
 '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="lb" data-pv="1"'+(S.qi===0?' disabled':'')+'>‹ Anterior</button>'+(last?'<button class="gb" data-fin="1" style="padding:10px 18px">Terminar e entregar</button>':'<button class="gb" data-nx="1" style="padding:10px 18px">Seguinte ›</button>')+'</div><div class="qnav">'+nv+'</div></section>'}
 function introView(){var k=S.intro,d=tdef(k),n=qsFor(k).length,im=qsFor(k).some(function(q){return q.i}),t=tries(k);
@@ -707,13 +707,13 @@ function it(d){var k=d.k,n=qsFor(k).length,im=qsFor(k).some(function(q){return q
 var st=ok?'<span style="color:var(--g1)">Aprovado · '+Math.max.apply(null,b)+'%'+(lock?'':' · nova tentativa autorizada')+'</span>':lock?'<span style="color:var(--bad)">Nota '+b[b.length-1]+'%. Pede ao instrutor uma nova tentativa.</span>':t?'Nova tentativa autorizada pelo instrutor':'Disponível · 1 tentativa';
 return '<div class="item"><div><b>'+esc(label(k))+'</b><br><small>'+n+' perguntas · '+d.mn+' min · mínimo '+minTxt(k)+(im?' · inclui sinais com imagem':'')+'</small><br><small>'+st+'</small></div>'+(lock?'<button class="lb" disabled>'+(ok?'Concluído':'Bloqueado')+'</button>':'<button class="lb" data-intro="'+k+'">Iniciar</button>')+'</div>'}
 function box(h,p,a){return '<section class="box" style="margin-bottom:14px"><h2 class="t">'+h+'</h2>'+(p?'<p class="muted" style="margin:0 0 6px">'+p+'</p>':'')+a.map(it).join('')+'</section>'}
-return kpis()+box('Avaliações temáticas (4)','20 perguntas cada, uma por tema. Cobrem a matéria mais importante de cada tema.',TD.slice(0,4))+box('Simulados finais (2)','Perguntas dos 4 temas misturadas, com sinais de trânsito em imagem.',TD.slice(4,6))+box('Simulado de Treino','30 perguntas aleatórias, 30 minutos. Formato ainda não confirmado oficialmente pelo INATRO.',TD.slice(6))};
+return kpis()+box('Avaliações temáticas (4)','30 perguntas aleatórias por tema, 30 minutos. Aprovação com 25 certas.',TD.slice(0,4))+box('Simulados finais (2)','30 perguntas aleatórias dos 4 temas, 30 minutos. Aprovação com 25 certas.',TD.slice(4,6))+box('Simulado de Treino','30 perguntas aleatórias, 30 minutos. Aprovação com 25 certas. Formato ainda não confirmado oficialmente pelo INATRO.',TD.slice(6))};
 /* admin */
 aresultados=function(){var rows='',n=0;
 STUDENTS.forEach(function(s){var d={};try{d=JSON.parse(localStorage.getItem('mda5-'+s.tel)||'{}')}catch(e){}var rs=d.res||[],ch=chOf(s.tel);
 TD.forEach(function(t){var a=rs.filter(function(r){return r.k===t.k});if(!a.length)return;var ok=a.some(function(r){return r.p>=minP(t.k)}),lock=a.length>=1+(ch[t.k]||0);n++;
 rows+='<tr><td>'+esc(s.n)+'</td><td>'+esc(label(t.k))+'</td><td>'+a.map(function(r){return r.p+'%'}).join(' → ')+'</td><td>'+(ok?'<span class="tag" style="margin:0">Aprovado</span>':lock?'<span style="color:var(--bad)">Reprovado</span>':'<span class="muted">Nova tentativa concedida</span>')+'</td><td>'+(lock?'<button class="mini" data-chance="'+esc(s.tel)+'|'+t.k+'">Dar nova tentativa</button>':'')+'</td></tr>'})});
-return adminKpis()+'<section class="box"><h2 class="t">Resultados e segunda chance</h2><p class="muted" style="margin:0 0 10px">Cada teste tem 1 tentativa. Aos alunos com nota abaixo de '+PASS+'% (no Simulado de Treino, menos de 25 em 30) podes dar nova tentativa (também a quem já passou): o teste volta a ficar disponível para esse aluno.</p>'+(n?'<div class="sx"><table><tr><th>Aluno</th><th>Teste</th><th>Notas</th><th>Estado</th><th></th></tr>'+rows+'</table></div>':'<p class="muted">Ainda não há testes feitos neste dispositivo.</p>')+'</section>'};
+return adminKpis()+'<section class="box"><h2 class="t">Resultados e segunda chance</h2><p class="muted" style="margin:0 0 10px">Cada teste tem 1 tentativa. Aos alunos com nota abaixo de 83,3% (no Simulado de Treino, menos de 25 em 30) podes dar nova tentativa (também a quem já passou): o teste volta a ficar disponível para esse aluno.</p>'+(n?'<div class="sx"><table><tr><th>Aluno</th><th>Teste</th><th>Notas</th><th>Estado</th><th></th></tr>'+rows+'</table></div>':'<p class="muted">Ainda não há testes feitos neste dispositivo.</p>')+'</section>'};
 aperguntas=function(){var th=THEMES.map(function(t,i){return '<option value="'+i+'">'+(i+1)+'. '+esc(t)+'</option>'}).join('');
 var cnt=THEMES.map(function(t,i){return '<div class="rowl"><span>'+esc(t)+'</span><b>'+Q.filter(function(q){return q.m===i}).length+'</b></div>'}).join('');
 var l=Q.map(function(q){return '<div class="rowl"><span>'+(q.i?'🖼 ':'')+esc(q.q)+'</span><span class="tag">Tema '+(q.m+1)+' · Certa: '+esc(q.o[q.a])+'</span></div>'}).join('');
@@ -1027,7 +1027,7 @@ applyDefs();
 })();
 /* ===== v7: níveis de resultado, revisão de erros, evolução, perguntas sobre multas ===== */
 (function(){
-var PN=[{min:90,l:'Excelente',c:'#22b573'},{min:80,l:'Muito bom',c:'#27d3f5'},{min:70,l:'Precisa de melhorar',c:'#f2b705'},{min:0,l:'Recomenda-se voltar a estudar',c:'#ff8a7a'}];
+var PN=[{min:90,l:'Excelente',c:'#22b573'},{min:83,l:'Muito bom',c:'#27d3f5'},{min:70,l:'Precisa de melhorar',c:'#f2b705'},{min:0,l:'Recomenda-se voltar a estudar',c:'#ff8a7a'}];
 function band(p){for(var i=0;i<PN.length;i++)if(p>=PN[i].min)return PN[i]}
 function bTag(p){var b=band(p);return '<span style="color:'+b.c+';font-weight:600">'+b.l+'</span>'}
 window.band=band;
@@ -1077,8 +1077,8 @@ tdef=function(k){if(k==='err')return {k:'err',mn:20};return TD.filter(function(x
 var _lb=label;label=function(k){return k==='err'?'Revisão dos meus erros':_lb(k)};
 qsFor=function(k){if(k==='err')return mix(errQs()).slice(0,20);var d=tdef(k),r=[];
  function th(m,par,n){var a=Q.filter(function(q){return q.m===m});if(par!=null)a=a.filter(function(_,i){return i%2===par});return fresh(a).slice(0,n)}
- if(d.m!=null)return fresh(Q.filter(function(q){return q.m===d.m})).slice(0,20);
- for(var m=0;m<MODS.length;m++)r=r.concat(th(m,k==='ex'?null:(k==='s1'?0:1),k==='ex'?(m<2?8:7):8));
+ if(d.m!=null)return fresh(Q.filter(function(q){return q.m===d.m})).slice(0,30);
+ for(var m=0;m<MODS.length;m++)r=r.concat(th(m,k==='ex'?null:(k==='s1'?0:1),m<2?8:7));
  return mix(r)};
 
 /* a tentativa conta ao começar, mesmo que o teste não seja entregue */
@@ -1101,12 +1101,12 @@ var _iv=introView;introView=function(){if(S.intro!=='err')return _iv();var n=qsF
  return kpis()+'<section class="box"><h2 class="t">Revisão dos meus erros</h2><ul style="line-height:1.8;margin:0 0 12px;padding-left:20px"><li><b>'+n+' perguntas</b> que erraste em testes anteriores.</li><li>Tempo: <b>20 minutos</b>.</li><li>Sem limite de tentativas. As perguntas que acertares saem da lista automaticamente.</li></ul><button class="gb" data-begin="1" style="padding:12px 22px">Começar agora</button> <button class="lb" data-back2="1">Voltar</button></section>'};
 
 /* resultado com nível, explicação e revisão completa */
-finView=function(){var f=S.fin,ok=f.p>=minP(f.k),b=band(!ok&&f.k==='ex'?Math.min(f.p,79):f.p),isE=f.k==='err',nE=eGet().length;
+finView=function(){var f=S.fin,ok=f.p>=minP(f.k),b=band(!ok&&f.k!=='err'?Math.min(f.p,82):f.p),isE=f.k==='err',nE=eGet().length;
  var msg={'Excelente':'Excelente! Domínio muito bom da matéria.','Muito bom':'Muito bom! Cumpriste a nota mínima de '+minTxt(f.k)+'.','Precisa de melhorar':'Estás perto. Revê as aulas dos erros abaixo e tenta de novo.','Recomenda-se voltar a estudar':'Recomenda-se voltar a estudar as aulas deste tema antes de repetir.'}[b.l];
  function item(q,pick,good){return '<div class="rowl" style="display:block">'+qimg(q)+'<b>'+esc(q.q)+'</b><br>'+(good?'<span style="color:var(--g1)">✔ '+esc(q.o[q.a])+'</span>':'<span style="color:var(--bad)">A tua resposta: '+(pick==null?'sem resposta':esc(q.o[pick]))+'</span><br><span style="color:var(--g1)">Correcta: '+esc(q.o[q.a])+'</span>')+(q.x?'<br><small><b>Explicação:</b> '+esc(q.x)+'</small>':'')+(q.f?'<br><small class="muted">Base legal: '+esc(q.f)+'</small>':'')+'</div>'}
  var w=f.wr.map(function(x){return item(x.q,x.p,false)}).join('');
  var all=S.qs.map(function(q,i){return item(q,S.ans[i],S.ans[i]===q.a)}).join('');
- return kpis()+'<section class="box"><h2 class="t">'+esc(label(f.k))+'</h2>'+aviso(f.k)+'<p style="font-size:1.333rem;margin:6px 0"><b>'+f.sc+' de '+f.n+' ('+f.p+'%)</b> · <span style="color:'+b.c+'">'+b.l+'</span>'+(isE?'':' · '+(ok?'<span style="color:var(--g1)">Aprovado</span>':'<span style="color:var(--bad)">Não aprovado</span>'))+'</p><p>'+msg+(!ok&&!isE?' Fala com o teu instrutor para pedir uma nova tentativa.':'')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-back2="1">Voltar às avaliações</button>'+(nE?'<button class="lb" data-errgo="1">Rever os meus erros ('+nE+')</button>':'')+'</div></section>'
+ return kpis()+'<section class="box"><h2 class="t">'+esc(label(f.k))+'</h2>'+aviso(f.k)+(isE?'':'<p style="margin:0 0 6px"><b>Resultado da verificação e avaliação para aprovação</b><br><span class="muted">Percentagem mínima: 83,3% (25 de 30)</span></p>')+'<p style="font-size:1.333rem;margin:6px 0"><b>'+f.sc+' de '+f.n+' ('+String(Math.round(f.sc/f.n*1000)/10).replace('.',',')+'%)</b> · <span style="color:'+b.c+'">'+b.l+'</span>'+(isE?'':' · '+(ok?'<span style="color:var(--g1)">Aprovado</span>':'<span style="color:var(--bad)">Não aprovado</span>'))+'</p><p>'+msg+(!ok&&!isE?' Fala com o teu instrutor para pedir uma nova tentativa.':'')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-back2="1">Voltar às avaliações</button>'+(nE?'<button class="lb" data-errgo="1">Rever os meus erros ('+nE+')</button>':'')+'</div></section>'
  +(f.wr.length?'<section class="box" style="margin-top:14px"><h2 class="t">Correcção ('+f.wr.length+' '+(f.wr.length>1?'erros':'erro')+')</h2>'+w+'</section>':'')
  +'<section class="box" style="margin-top:14px"><details><summary style="cursor:pointer;font-weight:600;color:var(--cy)">Ver todas as perguntas com a resposta certa ('+S.qs.length+')</summary>'+all+'</details></section>'};
 var _b5=bind2;bind2=function(){_b5();V.querySelectorAll('[data-errgo]').forEach(function(b){b.onclick=function(){S.fin=null;S.intro='err';draw();scrollTo(0,0)}})};
@@ -1114,7 +1114,7 @@ var _b5=bind2;bind2=function(){_b5();V.querySelectorAll('[data-errgo]').forEach(
 /* lista de testes: critérios + revisão de erros */
 var _ts=testes;testes=function(){var h=_ts();if(S.run||S.fin||S.intro||S.role!=='aluno')return h;var n=errQs().length;
  return h+'<section class="box" style="margin-top:14px"><h2 class="t">Rever os meus erros</h2><p class="muted" style="margin:0 0 8px">'+(n?'Tens <b>'+n+'</b> pergunta(s) que erraste. Repete-as até acertares: as certas saem da lista.':'Ainda não tens erros por rever. As perguntas que errares nos testes ficam aqui automaticamente.')+'</p>'+(n?'<button class="lb" data-intro="err">Iniciar revisão</button>':'')+'</section>'
- +'<section class="box" style="margin-top:14px"><h2 class="t">Critérios de resultado</h2>'+PN.map(function(p,i){var hi=i?PN[i-1].min-1:100;return '<div class="rowl"><span style="color:'+p.c+';font-weight:600">'+p.l+'</span><b>'+(i===PN.length-1?'menos de '+PN[i-1].min+'%':p.min+'% a '+hi+'%')+'</b></div>'}).join('')+'</section>'};
+ +'<section class="box" style="margin-top:14px"><h2 class="t">Critérios de resultado</h2>'+PN.map(function(p,i){var hi=i?PN[i-1].min-1:100;return '<div class="rowl"><span style="color:'+p.c+';font-weight:600">'+p.l+'</span><b>'+(i===PN.length-1?'menos de '+PN[i-1].min+'%':p.min===83?'83,3% a '+hi+'%':hi===82?p.min+'% até menos de 83,3%':p.min+'% a '+hi+'%')+'</b></div>'}).join('')+'</section>'};
 
 /* progresso: histórico com nível e evolução */
 progresso=function(){var rows=MODS.map(function(m,i){var d=m.l.filter(function(_,j){return S.done[key(i,j)]}).length;return '<div><b>'+esc(m.t)+'</b><span class="tag">'+d+'/'+m.l.length+'</span>'+bar(m.l.length?Math.round(d/m.l.length*100):0)+'</div>'}).join('');
@@ -1298,7 +1298,7 @@ async function diffMem(){if(S.role!=='admin'||!TOK||!navigator.onLine||DM)return
 function enter(){S.role=PROF.role;var w=$('#who');
  if(S.role==='admin'){S.user=null;S.tab='ainicio';w.textContent='Instrutor · Administrador'}
  else{S.user={n:PROF.nome,tel:PROF.tel,on:true,prog:0};S.tab='inicio';w.textContent='Aluno: '+PROF.nome+' · Acesso gratuito'}
- S.loaded=null;$('#login').style.display='none';$('#lu').value='';$('#lp').value='';$('#le').textContent='';go(S.tab)}
+ S.loaded=null;$('#login').style.display='none';$('#lu').value='';$('#lp').value='';$('#le').textContent='';go(S.tab);if(window.navRestore)navRestore()}
 function startSession(){applyMem();enter();M.postLogin();stat();stop();
  TM=[setInterval(flush,20000),setInterval(diffMem,2500),setInterval(function(){syncDown('tick').catch(function(e){if(e&&e.auth)expire(e.auth)})},60000)];flush()}
 function stop(){TM.forEach(clearInterval);TM=[]}
@@ -1333,7 +1333,7 @@ async function login(){var u=$('#lu').value.trim(),p=$('#lp').value,e=$('#le'),b
 $('#lb').onclick=login;$('#lp').onkeydown=function(e){if(e.key==='Enter')login()};$('#lu').onkeydown=function(e){if(e.key==='Enter')$('#lp').focus()};
 
 /* sair */
-function cleanup(keepSess){stop();TOK=null;PROF=null;if(!keepSess)sessionStorage.removeItem('moz_sess');
+function cleanup(keepSess){stop();TOK=null;PROF=null;window.navOK=false;if(!keepSess){sessionStorage.removeItem('moz_sess');sessionStorage.removeItem('moz_nav')}
  Object.keys(localStorage).forEach(function(k){if(PROG.test(k)&&DQ.indexOf(k)<0)_rm.call(localStorage,k)});STUDENTS.length=0;ALU=[];stat()}
 var so=$('#sair'),_so=so.onclick;so.onclick=async function(){try{await flush()}catch(e){}if(_so)_so.apply(this,arguments);cleanup(false)};
 window.MOZ_out=function(){cleanup(false)};
@@ -1404,9 +1404,9 @@ function pronto(){if(S.role!=='aluno')return '';
  var ok=sim.length===3&&sim.every(function(r){return r.p>=minP(r.k)}),ult={};
  S.res.forEach(function(r){var m=/^m(\d+)$/.exec(r.k),d=!m&&window.tdef&&tdef(r.k),i=m?+m[1]:d?d.m:null;if(i!=null)ult[r.k]={i:i,p:r.p}});
  var tm={};S.res.filter(function(r){return r.t}).slice(-5).forEach(function(r){Object.keys(r.t).forEach(function(i){var v=tm[i]||(tm[i]=[0,0]);v[0]+=r.t[i][0];v[1]+=r.t[i][1]})});
- var fr=[],det='';Object.keys(tm).forEach(function(i){if(!MODS[i])return;var p=Math.round(tm[i][0]/tm[i][1]*100);det+='<div class="rowl"><span>'+esc(MODS[i].t)+'</span><b>'+p+'%</b></div>';if(p<80)fr.push(MODS[i].t)});ok=ok&&!fr.length;
+ var fr=[],det='';Object.keys(tm).forEach(function(i){if(!MODS[i])return;var p=Math.round(tm[i][0]/tm[i][1]*100);det+='<div class="rowl"><span>'+esc(MODS[i].t)+'</span><b>'+p+'%</b></div>';if(tm[i][0]/tm[i][1]<25/30)fr.push(MODS[i].t)});ok=ok&&!fr.length;
  var tit=ok?'✅ Pronto para o exame':sim.length<3?'⏳ Ainda a avaliar':med>=70?'🟡 Quase pronto':'🔴 Ainda não estás pronto';
- var txt=ok?'Os teus últimos 3 simulados atingiram a nota mínima.':sim.length<3?'Faz mais '+(3-sim.length)+' simulado(s) para teres uma avaliação.':'Precisas da nota mínima nos últimos 3 simulados e 80% ou mais em cada tema.';
+ var txt=ok?'Os teus últimos 3 simulados atingiram a nota mínima.':sim.length<3?'Faz mais '+(3-sim.length)+' simulado(s) para teres uma avaliação.':'Precisas da nota mínima nos últimos 3 simulados e 83,3% ou mais em cada tema.';
  return '<section class="box" style="margin-bottom:14px"><h2 class="t">'+tit+'</h2>'+(sim.length?'<p style="margin:0">Média dos últimos simulados: <b>'+med+'%</b></p>'+bar(med):'')+'<p class="muted" style="margin:0">'+txt+'</p>'+(det?'<p class="muted" style="margin:8px 0 0">Acerto por tema (últimos 5 testes):</p>'+det:'')+(fr.length?'<p style="margin:8px 0 0">Temas a rever: '+fr.map(esc).join('; ')+'</p>':'')+'<p class="muted" style="margin:8px 0 0;font-size:.8rem">Indicador de estudo da plataforma; não garante o resultado no exame oficial.</p></section>'}
 var a=inicio,b=progresso;inicio=function(){return pronto()+a()};progresso=function(){return pronto()+b()};
 if(S.role)draw();
@@ -1480,7 +1480,7 @@ function testesDe(tel,P){var d={};try{d=JSON.parse(localStorage.getItem('mda5-'+
 function somaTemas(l){var t={};l.forEach(function(r){Object.keys(r.t||{}).forEach(function(i){var v=t[i]||(t[i]=[0,0]);v[0]+=r.t[i][1]-r.t[i][0];v[1]+=r.t[i][1]})});
  return Object.keys(t).filter(function(i){return MODS[i]&&t[i][1]}).map(function(i){return {n:MODS[i].t,e:t[i][0],t:t[i][1],p:Math.round(t[i][0]/t[i][1]*100)}}).sort(function(a,b){return b.p-a.p})}
 function media(l){return l.length?Math.round(l.reduce(function(s,r){return s+r.p},0)/l.length)+'%':'-'}
-function aprovado(r){return r.p>=(tdef(r.k)?minP(r.k):80)}
+function aprovado(r){return r.p>=(tdef(r.k)?minP(r.k):83)}
 
 function relatorio(tipo,ref){
  if(!window.jspdf&&!ref_tentou){pdfLib().then(function(){ref_tentou=true;relatorio(tipo,ref);ref_tentou=false});return}
@@ -1588,6 +1588,86 @@ function pdfLib(){if(window.jspdf)return Promise.resolve();if(pdfP)return pdfP;t
   s.onerror=function(){pdfP=null;s.remove();ok()};
   s.onload=function(){var i=new Image();i.onerror=function(){ok()};i.onload=function(){try{var c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);window.BBSLOGO=c.toDataURL('image/png')}catch(e){}ok()};i.src='img/logo-bbs.png'};
   document.head.appendChild(s)})}
+</script>
+<style>
+/* os sinais deixam de alargar a página */
+#view,.cols>*{min-width:0}
+.sgrid:has(.wd){grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr))}
+.sgrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.sgrid.u{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+@media(max-width:900px){.sgrid,.sgrid:has(.wd){grid-template-columns:minmax(0,1fr)}.sgrid.u{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html{scrollbar-gutter:stable}
+#tbanner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;white-space:nowrap}
+@media(max-width:900px){#tbanner{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+</style>
+<script>
+/* manter o sítio ao recarregar + sair do teste */
+(function(){
+var KEY='moz_nav',F=['tab','mod','les','part','pk','intro','fin','run','k','qs','ans','qi','end'];
+window.navOK=false;
+function who(){return S.role+':'+((S.user&&S.user.tel)||'')}
+function save(){if(!window.navOK||!S.role)return;var o={u:who(),y:window.scrollY,sg:S.SG&&S.SG.n,ad:S.AD&&{m:S.AD.m,l:S.AD.l,k:S.AD.k}};F.forEach(function(f){o[f]=S[f]});try{sessionStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+window.navRestore=function(){var o=null;try{o=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
+ window.navOK=true;if(!o||o.u!==who()){save();return}
+ F.forEach(function(f){if(o[f]!==undefined)S[f]=o[f]});if(S.SG)S.SG.n=o.sg;if(S.AD&&o.ad&&o.ad.k!=='new'){S.AD.m=o.ad.m;S.AD.l=o.ad.l;S.AD.k=o.ad.k}
+ if(S.run){clearInterval(S.tm);S.tm=setInterval(tick,500)}
+ go(S.tab);if(S.run)tick();setTimeout(function(){window.scrollTo(0,o.y||0);save()},60)};
+var bn=document.createElement('button');bn.id='tbanner';bn.type='button';bn.className='gb';bn.style.padding='12px 20px';bn.hidden=true;document.body.appendChild(bn);
+bn.onclick=function(){go('testes')};
+function banner(){var on=!!(S.role&&S.run&&S.tab!=='testes');bn.hidden=!on;if(on)bn.textContent='⏱ '+fm(S.end-Date.now())+' · Voltar ao teste'}
+var d0=draw;draw=function(){d0.apply(this,arguments);
+ document.querySelectorAll('#view [data-quit]').forEach(function(b){b.onclick=function(){
+  if(b.dataset.arm){go('inicio');toast('Saíste do teste. O cronómetro continua a contar.');return}
+  b.dataset.arm='1';b.textContent='Confirmar saída (o tempo continua)';setTimeout(function(){delete b.dataset.arm;b.textContent='Sair do teste'},4000)}});
+ banner();save()};
+setInterval(function(){banner()},500);
+var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(save,150)},{passive:true});
+window.addEventListener('pagehide',save);
+document.getElementById('sair').addEventListener('click',function(){window.navOK=false;bn.hidden=true});
+})();
+</script>
+<script>
+/* ACTUALIZAÇÃO AUTOMÁTICA: quando publicas uma nova versão no GitHub, o site detecta-a sozinho,
+   limpa a cache antiga (Cache Storage + service worker) e recarrega. NÃO apaga o localStorage
+   (progresso dos alunos, licença, sessões), por isso ninguém perde dados nem tem de entrar de novo. */
+(function(){
+var KEY='moz_build_hash',GUARD='moz_upd_t',busy=false;
+function hash(s){var h=5381,i=s.length;while(i)h=(h*33)^s.charCodeAt(--i);return (h>>>0).toString(36)+'.'+s.length}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function emTeste(){try{return !!(window.S&&S.run)}catch(e){return false}}
+function limpar(){
+  var p=[];
+  if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+  if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
+  /* força o navegador a ir buscar de novo os ficheiros principais ao servidor */
+  ['index.html','aulas.js','sw.js','manifest.webmanifest'].forEach(function(f){p.push(fetch(new URL(f,location.href).href,{cache:'reload'}).catch(function(){}))});
+  return Promise.all(p.map(function(x){return x.catch(function(){})}));
+}
+function actualizar(novo){
+  if(busy)return;
+  if(emTeste()){setTimeout(function(){actualizar(novo)},30000);return} /* não interrompe um teste em curso */
+  busy=true;
+  var last=+(ls(GUARD)||0);
+  if(Date.now()-last<60000){busy=false;return} /* evita ciclos de recarregamento */
+  ls(GUARD,String(Date.now()));
+  limpar().then(function(){ls(KEY,novo);location.reload()});
+}
+function verificar(){
+  if(busy||!navigator.onLine||location.protocol.indexOf('http')!==0)return;
+  var u=new URL('index.html',location.href);u.searchParams.set('_',Date.now());
+  fetch(u.href,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
+    if(!t)return;
+    var h=hash(t),ant=ls(KEY);
+    if(!ant){ls(KEY,h);return}
+    if(ant!==h)actualizar(h);
+  }).catch(function(){});
+  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});
+}
+verificar();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)verificar()});
+window.addEventListener('online',verificar);
+setInterval(verificar,5*60*1000);
+})();
 </script>
 </body>
 </html>
