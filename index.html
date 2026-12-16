@@ -307,6 +307,7 @@ canvas#fx{display:none}
 @media(max-width:900px){body:has(#login[style*="none"]) .dev-fab{display:none}}
 @media(max-width:340px){.blogo{display:none}.cr{grid-template-columns:1fr}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1435,12 +1436,22 @@ function atencao(){var PAR=7,g={dif:[],par:[],ok:[]};
  function grupo(t,cor,l,msg){return '<h3 style="margin:14px 0 4px;font-size:1rem;color:'+cor+'">'+t+' ('+l.length+')</h3>'+(l.length?l.map(function(x){return '<div class="rowl" style="display:block;border-left:4px solid '+cor+';padding-left:10px"><b>'+esc(x.a.n)+'</b><br><span style="color:'+cor+'">'+esc(x.m||'A estudar com regularidade')+'</span><br><small class="muted">'+x.info.join(' · ')+'</small>'+(msg?'<br>'+zap(x.a):'')+'</div>'}).join(''):'<p class="muted" style="margin:0">Ninguém.</p>')}
  return caixa('Acompanhamento dos alunos',grupo('🔴 Com dificuldades','var(--bad)',g.dif,1)+grupo('🟡 Parados','#f2b705',g.par,1)+'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">🟢 Em bom ritmo ('+g.ok.length+')</summary>'+grupo('Em bom ritmo','var(--g1)',g.ok,0)+'</details>')}
 var i=ainicio,p=progresso;ainicio=function(){return i()+atencao()};progresso=function(){return p()+conta()};
-function cert(){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return toast('Liga à internet e tenta outra vez.');
- var d=new J({orientation:'landscape'}),t=function(x,y,z,b){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.text(pdfT(x),148.5,y,{align:'center',maxWidth:250})};
- d.setDrawColor(17,138,84);d.setLineWidth(2);d.rect(10,10,277,190);
- t('Certificado de conclusão',48,30,1);t(window.SCHOOLN||'Moz DriveAcademy',62,14);t('Certifica-se que',85,13);t(S.user.n,101,26,1);
- t('concluiu o curso de teoria de condução na plataforma Moz DriveAcademy,',118,13);t('com média de '+media(sims(S.res))+'% nos últimos 3 simulados.',126,13);t(new Date().toLocaleDateString('pt-PT'),148,12);
- t('Certificado de estudo. Não substitui o exame oficial nem dá direito a conduzir.',185,10);d.save('certificado-'+pdfFn(S.user.n)+'.pdf')}
+async function cert(){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return toast('Liga à internet e tenta outra vez.');
+ var nome=S.user.n,p=media(sims(S.res)),esc0=window.SCHOOLN||'Moz DriveAcademy';
+ try{await Promise.all([document.fonts.load('100px "Great Vibes"',nome),document.fonts.load('600 30px "EB Garamond"',esc0)])}catch(e){}
+ var im=new Image();im.onerror=function(){toast('Falta o modelo do certificado. Verifica a ligação.')};
+ im.onload=function(){try{var c=document.createElement('canvas');c.width=1536;c.height=1024;var x=c.getContext('2d');x.drawImage(im,0,0,1536,1024);
+  function t(s,px,py,z,fam,cor,max,peso,al){x.fillStyle=cor||'#0b1f3a';x.textAlign=al||'center';do{x.font=(peso||'')+' '+z+'px '+fam}while(x.measureText(s).width>max&&--z>12);x.fillText(s,px,py)}
+  var G='"EB Garamond",Georgia,serif';
+  t(nome,768,482,108,'"Great Vibes","Dancing Script",cursive','#0b1f3a',1080);
+  t(new Date().toLocaleDateString('pt-PT'),538,704,30,G,null,200,'700','left');
+  t(p+'%',901,704,30,G,null,150,'700','left');
+  t(window.band?band(p).l:'Aprovado',1226,704,30,G,'#178a2c',220,'700','left');
+  t(esc0,1212,902,19,G,null,290,'600');
+  t('Certificado de estudo. Não substitui o exame oficial nem dá direito a conduzir.',768,925,18,G,'#4a5568',900);
+  var d=new J({orientation:'landscape',unit:'mm',format:'a4'});d.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,6,297,198);
+  d.save('certificado-'+pdfFn(nome)+'.pdf')}catch(e){console.error(e);toast('Erro ao criar o certificado.')}};
+ im.src='img/certificado-fundo.jpg'}
 document.getElementById('view').addEventListener('click',async function(e){
  if(e.target.closest('[data-cert]'))return cert();var b=e.target.closest('[data-pw]');if(!b)return;
  var m=document.getElementById('pm'),a=document.getElementById('pa').value,n=document.getElementById('pn').value;
