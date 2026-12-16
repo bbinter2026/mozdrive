@@ -1,0 +1,26 @@
+{
+ "id": "mozdrive-driveacademy",
+ "name": "Moz DriveAcademy",
+ "short_name": "Moz Drive",
+ "description": "Teoria de condução sem complicação",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#06182c",
+ "theme_color": "#06182c",
+ "lang": "pt",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
