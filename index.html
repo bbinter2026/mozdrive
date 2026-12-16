@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-MZ">
 <head>
+<link rel="preload" as="image" href="img/52caa8b16d2d.webp" fetchpriority="high">
 <meta charset="utf-8">
 <title>Moz DriveAcademy</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -325,17 +326,19 @@ canvas#fx{display:none}
 <h1 class="lg-title">Teoria de condução<span>sem complicação.</span></h1>
 <p class="lg-sub">Aulas, testes e sinais de trânsito num só lugar, para estudares ao teu ritmo e acompanhares o teu progresso.</p>
 <div class="lg-grid">
-<div class="lg-card" style="--i:0"><div class="lg-ico">📚</div><b>Aulas</b><span>Módulos e aulas de teoria do Código da Estrada, passo a passo.</span></div>
-<div class="lg-card" style="--i:1"><div class="lg-ico">✅</div><b>Testes</b><span>Pratica com perguntas e vê logo o teu resultado.</span></div>
-<div class="lg-card" style="--i:2"><div class="lg-ico">🚦</div><b>Sinais de trânsito</b><span>Aprende cada sinal por categoria e pesquisa por código ou nome.</span></div>
-<div class="lg-card" style="--i:3"><div class="lg-ico">📈</div><b>Progresso</b><span>Acompanha as aulas vistas e o histórico dos teus testes.</span></div>
+<div class="lg-card" style="--i:0"><div class="lg-ico">📚</div><b>Aulas</b><span>Teoria do Código da Estrada passo a passo, com descarga em PDF.</span></div>
+<div class="lg-card" style="--i:1"><div class="lg-ico">✅</div><b>Testes e simulados</b><span>4 avaliações por tema, 2 simulados finais e treino, com tempo contado.</span></div>
+<div class="lg-card" style="--i:2"><div class="lg-ico">🚦</div><b>Sinais de trânsito</b><span>Cada sinal por categoria, com pesquisa por código ou nome.</span></div>
+<div class="lg-card" style="--i:3"><div class="lg-ico">🔁</div><b>Revisão dos erros</b><span>Repete as perguntas que erraste até as acertares.</span></div>
+<div class="lg-card" style="--i:4"><div class="lg-ico">📈</div><b>Progresso</b><span>Resultados, pontos fracos por tema e certificado de conclusão.</span></div>
+<div class="lg-card" style="--i:5"><div class="lg-ico">📊</div><b>Relatórios da escola</b><span>Para o instrutor: PDF semanal, mensal e anual.</span></div>
 </div>
-<div class="lg-grp"><h3>Também inclui</h3><div class="lg-pills"><span>⬇ Aulas em PDF</span><span>🧑‍🏫 Acompanhamento do instrutor</span><span>💬 Suporte</span></div></div>
+<div class="lg-grp"><h3>Também inclui</h3><div class="lg-pills"><span>🧑‍🏫 Acompanhamento do instrutor</span><span>📣 Avisos da escola</span><span>📴 Acesso sem internet após a 1.ª entrada</span><span>💬 Suporte</span></div></div>
 <div class="lg-foot">Entra e continua a tua preparação hoje.</div></aside>
-<div class="lg-box"><div class="lg-logo"><img data-applogo alt="Moz DriveAcademy"></div><p class="lg-tag">Teoria de condução sem complicação</p>
+<div class="lg-box"><div class="lg-logo"><img data-applogo src="img/52caa8b16d2d.webp" fetchpriority="high" alt="Moz DriveAcademy"></div><p class="lg-tag">Teoria de condução sem complicação</p>
 <h2>Acesso à plataforma</h2><p class="lg-p" id="au-emp">Entra com a conta que o teu instrutor criou.</p><div id="au-m" class="err" role="alert" style="display:none"></div><div class="lg-form" id="au-s1"><label for="au-code">Código de Licença</label><input class="in" id="au-code" placeholder="Ex: MD-XXXX-XXXX" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"><button class="lg-btn" id="au-b" type="button">Ativar Licença</button><div class="lg-hint">💬 Ainda não tem licença? Contacte o seu fornecedor para a adquirir.</div></div>
 <div class="lg-form" id="lg-login" style="display:none"><label for="lu">Telefone ou utilizador</label><input class="in" id="lu" autocomplete="username"><label for="lp">Palavra-passe</label><input class="in" id="lp" type="password" autocomplete="current-password"><div class="err" id="le" role="alert"></div><button class="lg-btn" id="lb">Entrar</button></div>
-<div class="lg-hint">O instrutor entra com o utilizador «instrutor». Os alunos entram com o telefone e a palavra-passe que o instrutor lhes deu. Não há registo aberto.</div>
+<div class="lg-pills lg-mob"><span>📚 Aulas</span><span>✅ Simulados</span><span>🚦 Sinais</span><span>🔁 Erros</span><span>📈 Progresso</span><span>📊 Relatórios</span></div>
 <button type="button" class="lg-hint" style="display:block;width:100%;background:none;border:0;cursor:pointer;text-decoration:underline;font-family:inherit" onclick="document.getElementById('termos').showModal()">Termos e privacidade</button>
 <dialog id="termos" aria-labelledby="termos-t" onclick="if(event.target===this)this.close()" style="width:min(92vw,520px);max-height:85vh;padding:0;border:1px solid #2b4a66;border-radius:14px;background:#0f2236;color:#eef4fa;text-align:left">
 <div style="padding:18px 20px"><h2 id="termos-t" style="margin:0 0 8px;font-size:1.15rem">Termos e privacidade</h2>
@@ -1509,5 +1512,24 @@ var _b=bind2;bind2=function(){_b();V.querySelectorAll('[data-rel]').forEach(func
  try{relatorio(b.dataset.rel,new Date(+v[0],v[1]-1,+v[2]))}catch(e){console.error(e);toast('Erro ao criar o PDF.')}}})};
 })();
 </script>
+<style>
+html:has(#login:not([style*="none"])),body:has(#login:not([style*="none"])){overflow:hidden;height:100%;overscroll-behavior:none}
+#login{overflow:hidden;overscroll-behavior:none}
+#login.rola{overflow-y:auto}
+@media(max-width:900px){#login .lg-shell{padding:0}#login .lg-box{padding:1rem 1rem .8rem}#login .lg-logo{width:min(220px,70%);margin-bottom:.4rem}}
+</style>
+<script>
+/* ecrã de entrada sem scroll: reduz o conteúdo até caber */
+(function(){var l=document.getElementById('login'),s=l.querySelector('.lg-shell'),t;
+function fit(){if(l.style.display==='none')return;var a=document.activeElement;
+ if(a&&a.tagName==='INPUT'&&l.contains(a)&&matchMedia('(pointer:coarse)').matches){l.classList.add('rola');return}
+ s.style.zoom=1;var c=getComputedStyle(l),h=l.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),z=Math.min(1,h/s.offsetHeight);
+ s.style.zoom=Math.max(.65,z);l.classList.toggle('rola',z<.65||l.scrollHeight>l.clientHeight+6);if(!l.classList.contains('rola'))l.scrollTop=0}
+function go(){clearTimeout(t);t=setTimeout(fit,60)}
+addEventListener('resize',go);addEventListener('load',go);l.addEventListener('focusin',go);l.addEventListener('focusout',go);
+new MutationObserver(go).observe(l.querySelector('.lg-box'),{subtree:true,childList:true,attributes:true});
+new MutationObserver(go).observe(l,{attributes:true,attributeFilter:['style']});go()})();
+</script>
+<style>@media(min-width:901px){#login .lg-grid{grid-template-columns:repeat(3,1fr)}#login .lg-show{gap:.8rem}#login .lg-card{padding:10px;gap:5px}}.lg-mob{display:none}@media(max-width:900px){.lg-mob{display:flex;justify-content:center;gap:5px;margin-top:.6rem}.lg-mob span{padding:3px 9px;font-size:.72rem}}</style>
 </body>
 </html>
