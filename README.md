@@ -2,76 +2,72 @@
 
 ### Teoria de condução sem complicação
 
-O **Moz DriveAcademy** é uma plataforma de aprendizagem desenvolvida para ajudar os alunos das escolas de condução em Moçambique a estudar e preparar-se para o exame teórico do Código da Estrada.
+O **Moz DriveAcademy** é uma plataforma de aprendizagem para os alunos das escolas de condução em Moçambique estudarem e se prepararem para o exame teórico do Código da Estrada.
 
-A plataforma reúne aulas, testes, sinais de trânsito e acompanhamento do progresso do aluno num único ambiente digital.
+🌐 **Plataforma online:** https://bbinter2026.github.io/mozdrive/
 
 ---
 
 ## 📚 Funcionalidades
 
-- **Aulas teóricas:** conteúdos organizados por módulos e lições.
-- **Testes de avaliação:** perguntas para praticar os conhecimentos adquiridos.
-- **Sinais de trânsito:** aprendizagem dos sinais por categorias, com pesquisa por código ou nome.
-- **Acompanhamento do progresso:** visualização das aulas concluídas e resultados dos testes.
-- **Histórico de avaliações:** consulta dos resultados anteriores.
-- **Materiais de estudo:** acesso a aulas e conteúdos em PDF.
-- **Acompanhamento do instrutor:** suporte e orientação durante a aprendizagem.
-- **Sistema de acesso:** entrada na plataforma através de conta criada pelo instrutor.
-- **Interface responsiva:** adaptada a computadores, tablets e telemóveis.
+### Para o aluno
 
-## 🎯 Objectivo
+- **Aulas teóricas:** organizadas por módulos, com descarga em PDF.
+- **Testes e simulados:** 4 avaliações temáticas, 2 simulados finais e 1 simulado de treino, com tempo contado.
+- **Sinais de trânsito:** por categorias, com pesquisa por código ou nome.
+- **Revisão dos erros:** repetição das perguntas erradas.
+- **Progresso:** aulas vistas, histórico de resultados e pontos fracos por tema.
+- **Certificado de conclusão:** certificado de estudo em PDF (não substitui o exame oficial).
 
-Facilitar o acesso ao ensino teórico de condução em Moçambique, permitindo que os alunos estudem ao seu próprio ritmo, pratiquem através de avaliações e acompanhem a sua evolução antes do exame de código.
+### Para o instrutor
 
-## 🛠️ Tecnologias utilizadas
+- **Gestão de alunos:** inscrição, activação, desactivação e reposição de palavra-passe.
+- **Conteúdos:** edição de aulas, sinais e perguntas, incluindo importação de várias perguntas.
+- **Resultados:** consulta das notas e concessão de nova tentativa.
+- **Relatórios em PDF:** semanal, mensal e anual, com os alunos, os testes entregues e os temas com mais erros.
+- **Avisos:** mensagens para os alunos.
+- **Definições:** nome e logótipo da escola.
 
-- HTML5
-- CSS3
-- JavaScript
-- Fontes e bibliotecas externas
-- jsPDF para funcionalidades relacionadas com documentos PDF
+## 🔑 Acesso
 
-## 💻 Como executar o projecto
+1. A escola activa a plataforma com o seu **código de licença**.
+2. O instrutor entra com a conta da escola.
+3. Os alunos entram com as credenciais entregues pelo instrutor. Não há registo aberto.
 
-1. Faça o download ou clone este repositório.
-2. Localize o ficheiro `Moz_DriveAcademy (14).html`.
-3. Abra o ficheiro num navegador actualizado, como Google Chrome, Microsoft Edge ou Firefox.
-4. Entre com uma conta disponibilizada pelo instrutor.
+## 📊 Relatórios da escola
 
-Não é necessário instalar um servidor para abrir a versão HTML local, embora algumas funcionalidades possam depender de serviços externos.
+Na conta do instrutor, abra **Resultados**, escolha uma data e seleccione **PDF semanal** (segunda a domingo), **PDF mensal** ou **PDF anual**.
+
+Os relatórios incluem apenas testes entregues e já sincronizados.
+
+## 🛠️ Tecnologias
+
+- HTML5, CSS3 e JavaScript
+- [Supabase](https://supabase.com) (contas, licenças e sincronização)
+- jsPDF (documentos PDF)
+- Google Fonts
 
 ## 🌍 Publicação no GitHub Pages
 
-Para disponibilizar a plataforma online:
+1. Coloque o ficheiro `index.html` na raiz do repositório.
+2. Em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
+3. Clique em **Save**.
 
-1. Entre no seu repositório GitHub.
-2. Aceda a **Settings**.
-3. Seleccione **Pages**.
-4. Escolha a branch principal (`main`).
-5. Seleccione a pasta raiz (`/root`).
-6. Clique em **Save**.
+É necessária ligação à internet para activar a licença e para a primeira entrada. Depois, as contas já usadas no aparelho podem entrar sem ligação.
 
-Para facilitar a publicação, recomenda-se colocar uma cópia do ficheiro principal com o nome `index.html` na raiz do repositório.
+## 🔐 Segurança e privacidade
 
-## 🔐 Segurança
-
-- As contas dos alunos devem ser geridas pelo instrutor.
-- Antes de publicar a plataforma, altere ou remova credenciais de demonstração.
-- Não utilize palavras-passe reais ou dados pessoais nos exemplos do código.
-- Para utilização real, implemente autenticação e armazenamento seguros no servidor.
+- Nunca coloque no repositório palavras-passe, códigos de licença ou a chave `service_role` do Supabase.
+- Os dados dos alunos são guardados no aparelho e num servidor Supabase, que pode estar fora de Moçambique.
+- Consulte os **Termos e privacidade** no ecrã de entrada.
 
 ## 📱 Compatibilidade
 
-A plataforma foi concebida para utilização em:
+Computadores, tablets e telemóveis com um navegador actualizado (Chrome, Edge, Firefox ou Safari).
 
-- Computadores Windows, macOS e Linux.
-- Smartphones Android e iPhone.
-- Tablets.
+## 📞 Suporte
 
-## 🇲🇿 Desenvolvido para Moçambique
-
-O Moz DriveAcademy pretende contribuir para uma aprendizagem mais acessível, organizada e interactiva das regras de trânsito e da condução responsável.
+WhatsApp: [+258 84 892 0080](https://wa.me/258848920080)
 
 ---
 
