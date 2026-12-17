@@ -1539,7 +1539,7 @@ html:has(#login:not([style*="none"])),body:has(#login:not([style*="none"])){over
 <script>
 /* ecrã de entrada sem scroll: reduz o conteúdo até caber */
 (function(){var l=document.getElementById('login'),s=l.querySelector('.lg-shell'),t;
-function fit(){if(l.style.display==='none')return;var a=document.activeElement;
+function fit(){if(l.style.display==='none')return;if(matchMedia('(max-width:900px)').matches){s.style.zoom='';l.classList.remove('rola');return}var a=document.activeElement;
  if(a&&a.tagName==='INPUT'&&l.contains(a)&&matchMedia('(pointer:coarse)').matches){l.classList.add('rola');return}
  s.style.zoom=1;var c=getComputedStyle(l),h=l.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),z=Math.min(1,h/s.offsetHeight);
  s.style.zoom=Math.max(.65,z);l.classList.toggle('rola',z<.65||l.scrollHeight>l.clientHeight+6);if(!l.classList.contains('rola'))l.scrollTop=0}
@@ -1554,7 +1554,7 @@ new MutationObserver(go).observe(l,{attributes:true,attributeFilter:['style']});
 .login{overflow:hidden!important;overscroll-behavior:none;height:100vh;height:100dvh;align-items:flex-start}
 .login.lg-scroll{overflow-y:auto!important}
 .lg-shell{transform-origin:top center;margin:0 auto!important;padding-top:0!important;padding-bottom:0!important;align-self:center}
-@media(max-height:760px){.lg-tag{display:none}.lg-hint{margin-top:.5rem}.lg-box{padding-top:1rem;padding-bottom:.9rem}}
+@media(min-width:901px) and (max-height:760px){.lg-tag{display:none}.lg-hint{margin-top:.5rem}.lg-box{padding-top:1rem;padding-bottom:.9rem}}
 </style>
 <script>
 (function(){
@@ -1562,6 +1562,7 @@ var L=document.getElementById('login');if(!L)return;var sh=L.querySelector('.lg-
 function fit(){
  if(L.style.display==='none')return;
  sh.style.transform='';sh.style.width='';L.classList.remove('lg-scroll');
+ if(window.matchMedia('(max-width:900px)').matches){sh.style.maxWidth='';L.style.height='';return}
  var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,cs=getComputedStyle(L);
  var pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
  var av=vh-pad,nat=sh.offsetHeight,k=nat>av?av/nat:1;
@@ -1669,5 +1670,21 @@ window.addEventListener('online',verificar);
 setInterval(verificar,5*60*1000);
 })();
 </script>
+<style id="mob-fix">
+@media(max-width:900px){
+/* login: sempre o mesmo tamanho; com o teclado aberto desliza */
+#login.login{overflow-y:auto!important;align-items:flex-start}
+#login .lg-shell{margin:auto!important;align-self:flex-start;width:100%;max-width:460px}
+/* cabeçalho: 1.ª linha identificação, 2.ª linha estado e Sair */
+.top{flex-wrap:wrap;gap:6px;padding:8px 12px}
+.top .brand{flex:1 0 100%;min-width:0;gap:10px}
+.top .brand>div{flex:1;min-width:0}
+.top .brand b,.top .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.top .brand #who{display:inline;margin:0}
+.top .tr{flex:1 0 100%;gap:6px;min-width:0;border-top:1px solid var(--line);padding-top:6px}
+.top .tr .pill{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:5px 10px;line-height:1.4}
+.top .out{margin-left:auto;flex:0 0 auto;padding:6px 16px}
+}
+</style>
 </body>
 </html>
